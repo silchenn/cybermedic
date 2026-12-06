@@ -61,7 +61,7 @@ const savedLang = (): Lang => {
   } catch {
     /* storage unavailable */
   }
-  return navigator.language?.startsWith('zh') ? 'zh' : 'en';
+  return typeof navigator !== 'undefined' && navigator.language?.startsWith('zh') ? 'zh' : 'en';
 };
 
 export const useStore = create<Store>((set, get) => ({
