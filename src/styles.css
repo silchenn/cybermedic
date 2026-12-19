@@ -244,7 +244,8 @@ h4 {
   background: #17304f;
   color: var(--text);
 }
-.seg.lang button {
+.seg.lang button,
+.seg.view button {
   flex: none;
   padding: 4px 10px;
 }
@@ -481,6 +482,21 @@ h4 {
 .lead {
   color: #c6d6ea;
   margin: 0 0 10px;
+}
+.guide {
+  background: rgba(34, 211, 238, 0.06);
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  border-radius: 10px;
+  padding: 2px 14px 4px;
+  margin-bottom: 14px;
+}
+.guide h4 {
+  margin-top: 12px;
+}
+.guide p {
+  margin: 0 0 8px;
+  line-height: 1.7;
+  color: #dbe7f5;
 }
 .kv {
   display: grid;
@@ -940,5 +956,200 @@ h4 {
   }
   .help {
     display: none;
+  }
+}
+
+/* ───────── illustrated hospital view ───────── */
+.stage.view-illus {
+  overflow: hidden;
+  background: #142050;
+}
+.illus {
+  position: absolute;
+  top: 12px;
+  bottom: 40px;
+  left: 364px;
+  right: 12px;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: right 0.35s ease;
+}
+.illus.with-panel {
+  right: 524px;
+}
+.illus-box {
+  position: relative;
+  width: min(100cqw, calc(100cqh * 1180 / 800));
+  aspect-ratio: 1180 / 800;
+}
+.illus-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  font-family: var(--sans);
+}
+.illus .hot {
+  position: absolute;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  transition: border-color 0.18s, background 0.18s, box-shadow 0.18s, opacity 0.25s;
+}
+.illus .hot:hover,
+.illus .hot:focus-visible {
+  outline: none;
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+}
+.illus .hot.hl {
+  border-color: rgba(56, 189, 248, 0.7);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+.illus .hot.on {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.16);
+  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.25);
+}
+.illus .hot.bad {
+  border-color: rgba(239, 68, 68, 0.8);
+}
+.illus .hot.off {
+  background: rgba(15, 23, 42, 0.45);
+  border-style: dashed;
+  border-color: #94a3b8;
+}
+.illus .hot.dim {
+  opacity: 0.35;
+}
+.illus .tag {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translate(-50%, -4px);
+  white-space: nowrap;
+  background: #0f172a;
+  color: #fff;
+  font: 600 11px/1 var(--mono);
+  padding: 4px 7px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+  z-index: 2;
+}
+.illus .hot:hover .tag,
+.illus .hot:focus-visible .tag,
+.illus .hot.on .tag {
+  opacity: 1;
+}
+.illus .alert {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #fff;
+  font-weight: 800;
+  line-height: 24px;
+  text-align: center;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  animation: ill-alert 1.4s ease-out infinite;
+}
+.illus .off-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  background: #334155;
+  color: #e2e8f0;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+.ill-blink {
+  animation: ill-blink 1.1s steps(2) infinite;
+}
+.ill-ecg {
+  stroke-dasharray: 60 60;
+  animation: ill-dash 1.6s linear infinite;
+}
+.ill-riser {
+  stroke-dasharray: 6 24;
+  animation: ill-riser 0.7s linear infinite;
+}
+.ill-flow {
+  stroke-dasharray: 6 6;
+  animation: ill-riser 0.6s linear infinite reverse;
+}
+.ill-drop {
+  animation: ill-drop 1s ease-in infinite;
+}
+.ill-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ill-pulse 1.4s ease-out infinite;
+}
+.ill-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ill-spin 2s linear infinite;
+}
+@keyframes ill-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes ill-dash {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+@keyframes ill-riser {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+@keyframes ill-drop {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(9px);
+    opacity: 0;
+  }
+}
+@keyframes ill-pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+@keyframes ill-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ill-alert {
+  to {
+    box-shadow: 0 0 0 12px rgba(239, 68, 68, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .illus * {
+    animation: none !important;
   }
 }

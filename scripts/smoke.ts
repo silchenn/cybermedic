@@ -5,6 +5,7 @@
 import { useStore } from '../src/store';
 import { scenarioById } from '../src/sim/scenarios';
 import { DEVICES } from '../src/data/network';
+import { DEVICE_GUIDE } from '../src/data/deviceGuide';
 
 let failures = 0;
 const S = () => useStore.getState();
@@ -82,6 +83,13 @@ for (const d of DEVICES.filter((d) => d.cli !== 'none')) {
 expect(run('WS-NURSE-03', 'ping 10.10.10.20').includes('Reply from'), 'nurse can reach EHR');
 expect(run('IOT-PUMP-01', 'ping 10.10.10.10').includes('Unreachable'), 'Med-IoT cannot reach the DC');
 expect(run('WS-NURSE-03', 'tracert 10.10.10.20').includes('10.20.20.1'), 'traceroute shows SVI gateway');
+
+console.log('Device guide — every device has a bilingual introduction');
+for (const d of DEVICES) {
+  const gd = DEVICE_GUIDE[d.id];
+  expect(!!gd && !!gd.about.zh && !!gd.about.en && !!gd.net.zh && !!gd.net.en, `${d.id} guide`);
+}
+expect(Object.keys(DEVICE_GUIDE).every((id) => DEVICES.some((d) => d.id === id)), 'no guide for unknown devices');
 void scenarioById;
 
 if (failures) {

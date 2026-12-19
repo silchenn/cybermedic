@@ -1,10 +1,13 @@
-import { Suspense, useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { ui } from './i18n/ui';
-import { Scene } from './scene/Scene';
+import { HospitalIllustration } from './scene/HospitalIllustration';
 import { scenarioById } from './sim/scenarios';
 import { useStore, type Tab } from './store';
 import { DevicePanel } from './ui/DevicePanel';
 import { Sidebar } from './ui/Sidebar';
+
+// three.js is only downloaded when the 3D view is opened.
+const Scene = lazy(() => import('./scene/Scene').then((m) => ({ default: m.Scene })));
 
 const REPO = 'https://github.com/silchenn/cybermedic';
 
@@ -15,6 +18,8 @@ export default function App() {
   const setTab = useStore((s) => s.setTab);
   const run = useStore((s) => s.run);
   const sim = useStore((s) => s.sim);
+  const view = useStore((s) => s.view);
+  const setView = useStore((s) => s.setView);
 
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
@@ -46,6 +51,14 @@ export default function App() {
           ))}
         </nav>
         <div className="right-tools">
+          <div className="seg view" role="group" aria-label={ui('viewLabel', lang)}>
+            <button className={view === 'illus' ? 'on' : ''} onClick={() => setView('illus')}>
+              {ui('viewIllus', lang)}
+            </button>
+            <button className={view === '3d' ? 'on' : ''} onClick={() => setView('3d')}>
+              {ui('view3d', lang)}
+            </button>
+          </div>
           <div className="seg lang">
             <button className={lang === 'zh' ? 'on' : ''} onClick={() => setLang('zh')}>
               中文
@@ -61,12 +74,16 @@ export default function App() {
           </a>
         </div>
       </header>
-      <main className="stage">
-        <Suspense fallback={null}>
-          <Scene />
-        </Suspense>
+      <main className={`stage view-${view}`}>
+        {view === 'illus' ? (
+          <HospitalIllustration />
+        ) : (
+          <Suspense fallback={null}>
+            <Scene />
+          </Suspense>
+        )}
         {live && <div className="alert-banner">● {ui('attackLive', lang)} — {scenarioById(run!.id)!.title[lang]}</div>}
-        <div className="help">{ui('help', lang)}</div>
+        <div className="help">{ui(view === 'illus' ? 'helpIllus' : 'help', lang)}</div>
         <Sidebar />
         <DevicePanel />
         <LearnCard />

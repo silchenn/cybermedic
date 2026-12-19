@@ -1,4 +1,5 @@
 import { DEVICES, FLOWS, LINKS, ZONES, deviceById, vlanById } from '../data/network';
+import { DEVICE_GUIDE } from '../data/deviceGuide';
 import { topicById } from '../data/knowledge';
 import { tr, ui } from '../i18n/ui';
 import { blockedLinks } from '../sim/reach';
@@ -91,8 +92,17 @@ function Info({ d }: { d: Device }) {
   const setTopic = useStore((s) => s.setTopic);
   const setTab = useStore((s) => s.setTab);
   const setTabD = useStore((s) => s.setDevTab);
+  const guide = DEVICE_GUIDE[d.id];
   return (
     <div>
+      {guide && (
+        <section className="guide">
+          <h4>{ui('whatIsIt', lang)}</h4>
+          <p>{guide.about[lang]}</p>
+          <h4>{ui('netRole', lang)}</h4>
+          <p>{guide.net[lang]}</p>
+        </section>
+      )}
       <p className="lead">{d.role[lang]}</p>
       <Row k={ui('model', lang)} v={d.model} />
       <Row k={ui('os', lang)} v={d.os} />
