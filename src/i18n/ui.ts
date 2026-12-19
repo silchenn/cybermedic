@@ -58,7 +58,7 @@ const S = {
   debrief: { zh: '复盘要点', en: 'Debrief' },
   again: { zh: '返回剧本列表', en: 'Back to scenarios' },
   mitre: { zh: 'MITRE ATT&CK 技术', en: 'MITRE ATT&CK techniques' },
-  selectDevice: { zh: '点击 3D 场景中的任意设备查看详情', en: 'Click any device in the 3D scene for details' },
+  selectDevice: { zh: '点击场景中的任意设备查看详情', en: 'Click any device in the scene for details' },
   showOnMap: { zh: '在地图上高亮', en: 'Highlight on map' },
   commands: { zh: '动手试试', en: 'Hands-on' },
   inHospital: { zh: '在本院', en: 'In this hospital' },
@@ -73,6 +73,12 @@ const S = {
   phase: { zh: '阶段', en: 'Phase' },
   whatLearned: { zh: '你学到了', en: 'What you learned' },
   flowsOf: { zh: '条数据流', en: 'flows' },
+  whatIsIt: { zh: '这是什么？', en: 'What is it?' },
+  netRole: { zh: '在网络里的角色', en: 'Its role on the network' },
+  viewIllus: { zh: '插画', en: 'Illustrated' },
+  view3d: { zh: '3D', en: '3D' },
+  viewLabel: { zh: '视图', en: 'View' },
+  helpIllus: { zh: '点击任意设备查看详情 · 红色感叹号 = 已失陷', en: 'Click any device for details · red “!” = compromised' },
   terminalFor: { zh: '终端', en: 'Terminal' },
 } satisfies Record<string, L10n>;
 

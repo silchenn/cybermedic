@@ -7,6 +7,8 @@ import { initialSimState, newSession, type CliSession, type SimState } from './s
 
 export type Tab = 'explore' | 'learn' | 'scenarios';
 export type DevTab = 'info' | 'security' | 'cli' | 'relations' | 'location';
+/** Main stage renderer: the illustrated cut-away or the 3D model. */
+export type View = 'illus' | '3d';
 
 export interface ScenarioRun {
   id: string;
@@ -22,6 +24,7 @@ export interface ScenarioRun {
 
 interface Store {
   lang: Lang;
+  view: View;
   tab: Tab;
   selected: string | null;
   highlight: string[];
@@ -38,6 +41,7 @@ interface Store {
   focusTick: number;
 
   setLang: (l: Lang) => void;
+  setView: (v: View) => void;
   setTab: (t: Tab) => void;
   select: (id: string | null, focus?: boolean) => void;
   setHighlight: (ids: string[]) => void;
@@ -64,8 +68,18 @@ const savedLang = (): Lang => {
   return typeof navigator !== 'undefined' && navigator.language?.startsWith('zh') ? 'zh' : 'en';
 };
 
+const savedView = (): View => {
+  try {
+    if (localStorage.getItem('cybermedic.view') === '3d') return '3d';
+  } catch {
+    /* storage unavailable */
+  }
+  return 'illus';
+};
+
 export const useStore = create<Store>((set, get) => ({
   lang: savedLang(),
+  view: savedView(),
   tab: 'explore',
   selected: null,
   highlight: [],
@@ -89,6 +103,14 @@ export const useStore = create<Store>((set, get) => ({
     }
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     set({ lang });
+  },
+  setView: (view) => {
+    try {
+      localStorage.setItem('cybermedic.view', view);
+    } catch {
+      /* ignore */
+    }
+    set({ view });
   },
   setTab: (tab) => set({ tab }),
   select: (id, focus = false) => {
